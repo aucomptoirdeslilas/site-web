@@ -93,6 +93,10 @@
     var f = FICHES[k], dyn = !PRODUITS[k].acompte && complet(k) && acompteDu(k);
     f.tagDyn.hidden = !dyn;
     if (f.tagOpt) f.tagOpt.hidden = dyn;
+    // gigot / épaule : le prix de la qualité choisie est mis en avant
+    var v = variante(k);
+    f.el.classList.toggle('cmd-px-choisi', !!v);
+    Array.prototype.forEach.call(f.el.querySelectorAll('.cmd-px'), function (p) { p.classList.toggle('cmd-px-on', !!v && p.getAttribute('data-v') === v[0]); });
     var b = f.el.querySelector('.cmd-badge'); if (b) b.remove();
     if (complet(k)) f.el.insertAdjacentHTML('afterbegin', '<span class="cmd-badge">✓ ' + esc(qte(k)) + '</span>');
   }
@@ -400,6 +404,9 @@
         info: corps.querySelector('.info') ? corps.querySelector('.info').textContent.replace(/\s+/g, ' ').trim() : '',
         tagDyn: corps.querySelector('.cmd-tag-dyn'), tagOpt: corps.querySelector('.cmd-tag-option')
       };
+      if (conf.variantes) prix.innerHTML = conf.variantes.map(function (x, i) {
+        return '<span class="cmd-px" data-v="' + x[0] + '">' + esc(i ? x[1].toLowerCase() : x[1]) + ' ' + esc(x[2]) + '</span>';
+      }).join('<span class="cmd-px-sep"> · </span>');
     });
     Object.keys(sel).forEach(function (k) { if (!FICHES[k]) delete sel[k]; });
     creerInterface();

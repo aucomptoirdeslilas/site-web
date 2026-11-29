@@ -108,3 +108,9 @@ html.cmd-bloque { overflow: hidden; }
 .cmd-merci .cmd-fermer { justify-self: center; }
 .cmd-rond { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; background: var(--cmd-ok); color: var(--bg); font-size: 32px; }
 @media (prefers-reduced-motion: reduce) { .cmd-barre, .prod { transition: none; } }
+
+/* Gigot / épaule : prix de la qualité choisie surligné */
+.prod .prix .cmd-px { transition: color .15s, opacity .15s; }
+.prod.cmd-px-choisi .prix .cmd-px { font-weight: 600; font-size: 14px; color: var(--ink-soft); opacity: .7; }
+.prod.cmd-px-choisi .prix .cmd-px.cmd-px-on { font-weight: 800; font-size: 18px; color: var(--accent); opacity: 1; background: var(--cmd-accent-soft); border-radius: 6px; padding: 1px 6px; }
+.prod .prix .cmd-px-sep { color: var(--ink-soft); font-weight: 600; }

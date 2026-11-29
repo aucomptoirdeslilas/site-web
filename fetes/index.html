@@ -17,6 +17,8 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
 <link rel="stylesheet" href="/assets/pages.css" />
+<link rel="stylesheet" href="/assets/fetes/commande.css" />
+<script src="/assets/fetes/commande.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,7 +57,7 @@
   <section class="dates" aria-label="Dates limites de commande">
     <div><span>Noël</span><strong>jusqu'au jeudi 17 décembre</strong></div>
     <div><span>Nouvel An</span><strong>jusqu'au lundi 28 décembre</strong></div>
-    <p>En boutique, 122 rue de Paris aux Lilas, ou par téléphone au <a href="tel:+33143636529">01 43 63 65 29</a>. Retraits les 24 et 31 décembre. <a href="/assets/fetes/bon-de-commande-fetes-2026.pdf" download>Télécharger le bon de commande</a></p>
+    <p><b>Nouveau : faites votre demande en ligne.</b> Choisissez vos produits directement sous chaque photo, puis indiquez votre jour de retrait : nous vous rappelons pour confirmer. Ou passez au 122 rue de Paris, ou appelez le <a href="tel:+33143636529">01 43 63 65 29</a>.</p>
   </section>
 
   <h2>L'édito du boucher</h2>
@@ -70,7 +72,7 @@
     <a href="#charcuterie">Charcuterie de fête</a>
     <a href="#traiteur">Apéritif &amp; entrées</a>
     <a href="#accompagnements">Accompagnements</a>
-    <a href="#commander">Commander</a>
+    <a href="#commander">Conditions &amp; acompte</a>
   </nav>
 
   <!-- ============ VOLAILLES ============ -->
@@ -230,17 +232,19 @@
     <article class="prod">
       <img src="/assets/fetes/gigot-agneau.jpg" alt="Gigot d'agneau rôti" loading="lazy" width="430" height="420" />
       <div>
-        <h4>Gigot d'agneau de prés salés</h4>
-        <p>Élevé dans les pâturages côtiers, où les herbes des prés marins donnent à la viande une saveur délicate et subtilement iodée. Idéal rôti au four, avec ail et romarin.</p>
-        <p class="prix">59,90 €/kg <small>· gigot standard : 42,90 €/kg</small></p>
+        <h4>Gigot d'agneau</h4>
+        <p>En prés salés, élevé dans les pâturages côtiers, où les herbes des prés marins donnent à la viande une saveur délicate et subtilement iodée. Idéal rôti au four, avec ail et romarin.</p>
+        <p class="info">Prés salés ou standard · au poids</p>
+        <p class="prix">Prés salés 59,90 €/kg <small>· standard 42,90 €/kg</small></p>
       </div>
     </article>
     <article class="prod">
       <img src="/assets/fetes/epaule-agneau.jpg" alt="Épaule d'agneau rôtie" loading="lazy" width="380" height="460" />
       <div>
-        <h4>Épaule d'agneau de prés salés</h4>
+        <h4>Épaule d'agneau</h4>
         <p>Généreuse et savoureuse, à la chair tendre et fondante. À rôtir lentement au four pour une viande confite et parfumée.</p>
-        <p class="prix">55,90 €/kg <small>· épaule standard : 39,90 €/kg</small></p>
+        <p class="info">Prés salés ou standard · au poids</p>
+        <p class="prix">Prés salés 55,90 €/kg <small>· standard 39,90 €/kg</small></p>
       </div>
     </article>
   </div>
@@ -262,7 +266,7 @@
       <div>
         <h4>Foie gras mi-cuit entier</h4>
         <p>La pièce d'exception des grandes réceptions : un foie gras de canard entier du Sud-Ouest, fondant et généreux. Sublime avec un confit de figues.</p>
-        <p class="info">Entier ou en tranche · IGP Sud-Ouest</p>
+        <p class="info">À la tranche, entier ou au poids · IGP Sud-Ouest</p>
         <p class="prix">199,90 €/kg</p>
       </div>
     </article>
@@ -303,7 +307,7 @@
       <div>
         <h4>Saumon fumé d'Écosse</h4>
         <p>Tranché à la main, à la chair fondante et délicatement iodée. Salé au sec et fumé au bois de hêtre.</p>
-        <p class="info">Label Rouge · tranché main</p>
+        <p class="info">Label Rouge · tranches pré-découpées, entier ou au poids</p>
         <p class="prix">149,90 €/kg</p>
       </div>
     </article>
@@ -321,7 +325,7 @@
       <div>
         <h4>Terrine de Saint-Jacques</h4>
         <p>Noix de Saint-Jacques et petits légumes, légère et colorée. Servie froide en tranches, elle ouvre le repas en douceur.</p>
-        <p class="info">Vendue à la tranche</p>
+        <p class="info">À la tranche, entier ou au poids</p>
         <p class="prix">59,90 €/kg</p>
       </div>
     </article>
@@ -362,7 +366,7 @@
       <div>
         <h4>Pâté en croûte d'oie</h4>
         <p>Une farce d'oie relevée de pêche, avec un cœur de foie gras de canard, dans une pâte dorée. Généreux et raffiné.</p>
-        <p class="info">Vendu à la tranche</p>
+        <p class="info">À la tranche ou entier</p>
         <p class="prix">69,90 €/kg</p>
       </div>
     </article>
@@ -371,7 +375,7 @@
       <div>
         <h4>Pâté en croûte crème de Bresse</h4>
         <p>Une farce généreuse au poulet, sublimée par l'onctuosité de la crème de Bresse AOP, les morilles et les notes délicates du vin jaune. Le tout enveloppé dans une croûte dorée et croustillante, pour une recette raffinée et festive.</p>
-        <p class="info">Vendu à la tranche</p>
+        <p class="info">À la tranche ou entier</p>
         <p class="prix">79,90 €/kg</p>
       </div>
     </article>
@@ -380,7 +384,7 @@
       <div>
         <h4>Pâté en croûte pyramide</h4>
         <p>Une forme pyramidale originale qui surprend autant en rayon que dans l'assiette. De généreux morceaux de viande origine France, un cœur fondant de mousse de foie gras et de maigre de canard, relevé de champignons et de pistaches croquantes. Le tout enveloppé dans une pâte pur beurre dorée et croustillante, avec une gelée au bouillon de volaille.</p>
-        <p class="info">À la tranche</p>
+        <p class="info">À la tranche ou entier</p>
         <p class="prix">59,90 €/kg</p>
       </div>
     </article>
@@ -389,7 +393,7 @@
       <div>
         <h4>Ballotine de dinde</h4>
         <p>Moelleuse, avec son médaillon au cœur, joliment décorée. À servir froide en tranches, en entrée ou au buffet.</p>
-        <p class="info">Vendue à la tranche</p>
+        <p class="info">À la tranche ou entier</p>
         <p class="prix">39,90 €/kg</p>
       </div>
     </article>
@@ -398,7 +402,7 @@
       <div>
         <h4>Ballotine de canard à l'orange</h4>
         <p>L'alliance classique et gourmande du canard et de l'orange. Fondante, elle se tranche facilement pour l'entrée.</p>
-        <p class="info">Vendue à la tranche</p>
+        <p class="info">À la tranche ou entier</p>
         <p class="prix">39,90 €/kg</p>
       </div>
     </article>
@@ -543,21 +547,20 @@
   <section class="cta" id="commander">
     <h2>Comment commander</h2>
     <ul class="etapes">
-      <li><strong>Pour Noël :</strong> commandes jusqu'au jeudi 17 décembre.</li>
-      <li><strong>Pour le Nouvel An :</strong> commandes jusqu'au lundi 28 décembre.</li>
-      <li><strong>Retraits :</strong> les 24 et 31 décembre.</li>
-      <li>Commandez en boutique ou par téléphone. Vous pouvez aussi télécharger le bon de commande, le remplir (directement à l'écran ou à la main) et le déposer en boutique.</li>
+      <li><strong>En ligne :</strong> choisissez vos produits sous chaque photo du catalogue, puis « Finaliser ma demande ». Vous pouvez aussi commander en boutique ou par téléphone.</li>
+      <li><strong>Pour Noël :</strong> commandes jusqu'au jeudi 17 décembre. <strong>Pour le Nouvel An :</strong> jusqu'au lundi 28 décembre.</li>
+      <li><strong>Retrait en boutique</strong> le jour de votre choix en décembre (fermé le 25). Jours conseillés : les 24 et 31 décembre.</li>
+      <li><strong>Confirmation :</strong> une demande envoyée en ligne devient une commande après notre appel de confirmation.</li>
+      <li><strong>Acompte de 50 %</strong>, à régler en boutique pour valider la commande, pour : la dinde, les volailles de Bresse, le foie gras mi-cuit au torchon, le caviar, l'agneau de prés salés et tout produit commandé entier (pâtés en croûte, ballotines, terrine, foie gras, saumon). Il s'agit d'un acompte et non d'arrhes : la commande est ferme une fois l'acompte réglé.</li>
       <li>Les poids indiqués sont approximatifs : le prix final est calculé au poids réel lors du retrait.</li>
-      <li>Un acompte pourra vous être demandé.</li>
-      <li>La liste des allergènes est disponible en boutique.</li>
+      <li>Allergènes : la liste est disponible en boutique et vous est indiquée lors de l'appel de confirmation.</li>
     </ul>
     <p>Au <strong>122 rue de Paris, aux Lilas</strong>, ou par téléphone :</p>
     <div class="cta-btns">
       <a class="btn btn-plein" href="tel:+33143636529">☎ 01 43 63 65 29</a>
       <a class="btn" href="tel:+33688504341">✆ 06 88 50 43 41</a>
-      <a class="btn" href="/assets/fetes/bon-de-commande-fetes-2026.pdf" download>Bon de commande (PDF)</a>
-      <a class="btn" href="/assets/fetes/livret-fetes-2026.pdf" download>Livret complet (PDF)</a>
     </div>
+    <p class="note-photos">Vous préférez le papier ? <a href="/assets/fetes/livret-fetes-2026.pdf" target="_blank" rel="noopener">Voir le livret (PDF)</a> · <a href="/assets/fetes/bon-de-commande-fetes-2026.pdf" target="_blank" rel="noopener">Bon de commande à imprimer (PDF)</a></p>
   </section>
 
   <aside class="voir-aussi">

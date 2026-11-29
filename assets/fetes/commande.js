@@ -41,7 +41,7 @@
     'ballotine-dinde': { u: 'tr' }, 'ballotine-canard': { u: 'tr' },
     'boudin-truffe': { u: 'pc' }, 'boudin-champagne': { u: 'pc' },
     'mini-bouchees': { u: 'pc' }, 'mini-burgers': { u: 'pc' }, 'verrine-saumon': { u: 'pc' },
-    'saucisses-cocktail': { u: 'pc', aide: 'Noires ou blanches ?' },
+    'saucisses-cocktail': { u: 'pc', unite: ['barquette', 'barquettes'], parfums: [['noire', 'Noires', 'noire', 'noires'], ['blanche', 'Blanches', 'blanche', 'blanches'], ['nature', 'Nature', 'nature', 'nature']] },
     'escargots': { u: 'pc', unite: ['douzaine', 'douzaines'] },
     'coquille-saumon': { u: 'pc' }, 'bouchee-reine': { u: 'pc' }, 'feuillete-ris-de-veau': { u: 'pc' },
     'tourte-champignons': { u: 'pc' }, 'tourte-volaille-homard': { u: 'pc' },
@@ -64,7 +64,7 @@
     for (var i = 0; i < v.length; i++) if (v[i][0] === sel[k].v) return v[i];
     return null;
   }
-  function complet(k) { return !!sel[k] && !!FICHES[k] && !!mode(k) && sel[k].q > 0 && (!PRODUITS[k].variantes || !!variante(k)); }
+  function complet(k) { return !!sel[k] && !!FICHES[k] && !!mode(k) && sel[k].q > 0 && (!PRODUITS[k].parfums || !!sel[k].p) && (!PRODUITS[k].variantes || !!variante(k)); }
   function choisis() { return Object.keys(sel).filter(complet); }
   function acompteDu(k) { return !!PRODUITS[k].acompte || mode(k) === 'ent' || !!(variante(k) && variante(k)[3]); }
   function nomC(k) { var v = variante(k); return FICHES[k].nom + (v ? ' – ' + v[1].toLowerCase() : ''); }
@@ -72,14 +72,20 @@
   function pas(k, m) { return m === 'kg' ? (enG(k) ? 0.05 : 0.25) : 1; }
   function defQ(k, m) { return m === 'kg' ? (PRODUITS[k].kg || 0.5) : m === 'tr' ? 2 : 1; }
   function nombre(q, un, plusieurs) { return q + ' ' + (q > 1 ? plusieurs : un); }
-  function qte(k) {
+  function detailParfums(k) {
+    var p = sel[k].p || {};
+    return PRODUITS[k].parfums.filter(function (x) { return p[x[0]] > 0; }).map(function (x) { return p[x[0]] + ' ' + (p[x[0]] > 1 ? x[3] : x[2]); }).join(' + ');
+  }
+  function qte(k, court) {
     var m = mode(k), q = sel[k].q;
+    if (PRODUITS[k].parfums && !court) return detailParfums(k);
     if (m === 'kg') return enG(k) ? Math.round(q * 1000) + ' g' : String(+q.toFixed(3)).replace('.', ',') + ' kg';
     if (m === 'tr') return nombre(q, 'tranche', 'tranches');
-    if (m === 'ent') return nombre(q, 'entier', 'entiers') + (PRODUITS[k].entier ? ' (≈ ' + PRODUITS[k].entier + (q > 1 ? ' chacun' : '') + ')' : '');
+    if (m === 'ent') return nombre(q, 'entier', 'entiers') + (PRODUITS[k].entier && !court ? ' (≈ ' + PRODUITS[k].entier + (q > 1 ? ' chacun' : '') + ')' : '');
     var u = PRODUITS[k].unite || ['pièce', 'pièces'];
     return nombre(q, u[0], u[1]);
   }
+  function poidsTotal(k) { return String(+(parseFloat(PRODUITS[k].entier.replace(',', '.')) * sel[k].q).toFixed(2)).replace('.', ',') + ' kg'; }
   function noteTr(k) { return (PRODUITS[k].tranche || ["Tranches d'environ 1 cm d'épaisseur"])[0]; }
   function suffTr(k) { return ' (' + (PRODUITS[k].tranche ? PRODUITS[k].tranche[1] : '≈ 1 cm') + ')'; }
 
@@ -117,6 +123,33 @@
       };
       return;
     }
+    // 0. plusieurs parfums (saucisses cocktail) : un compteur par parfum
+    if (conf.parfums) {
+      if (!s.p) { s.p = {}; s.q = 0; }
+      c.innerHTML = '<p class="cmd-question">Combien de barquettes de chaque ?</p><div class="cmd-parfums">' +
+        conf.parfums.map(function (x) {
+          var n = s.p[x[0]] || 0;
+          return '<div class="cmd-parfum' + (n > 0 ? ' cmd-parfum-on' : '') + '" data-p="' + x[0] + '"><span>' + esc(x[1]) + '</span>' +
+            '<div class="cmd-pas"><button type="button" aria-label="Moins de ' + esc(x[1].toLowerCase()) + '">−</button><output>' + n + '</output><button type="button" aria-label="Plus de ' + esc(x[1].toLowerCase()) + '">+</button></div></div>';
+        }).join('') + '</div>' +
+        (s.q > 0 ? '<p class="cmd-note">Total : ' + nombre(s.q, 'barquette', 'barquettes') + ' de 250 g</p>' : '') +
+        '<input type="text" class="cmd-prec" maxlength="140" placeholder="Précision (facultatif)" value="' + esc(s.n || '') + '" aria-label="Précision pour ' + esc(f.nom) + '">' +
+        '<button type="button" class="cmd-retirer">Retirer</button>';
+      Array.prototype.forEach.call(c.querySelectorAll('.cmd-parfum'), function (row) {
+        var code = row.getAttribute('data-p'), b = row.querySelectorAll('button');
+        function changer(d) {
+          s.p[code] = Math.max(0, (s.p[code] || 0) + d);
+          s.q = Object.keys(s.p).reduce(function (t, x) { return t + s.p[x]; }, 0);
+          sauver(); dessiner(k); maj();
+          var r = c.querySelector('.cmd-parfum[data-p="' + code + '"] button:' + (d > 0 ? 'last-child' : 'first-child')); if (r) r.focus();
+        }
+        b[0].onclick = function () { changer(-1); };
+        b[1].onclick = function () { changer(1); };
+      });
+      var pr = c.querySelector('.cmd-prec'); pr.oninput = function () { s.n = pr.value; sauver(); maj(); };
+      c.querySelector('.cmd-retirer').onclick = function () { retirer(k); };
+      return;
+    }
     // 1. qualité (gigot, épaule)
     var V = conf.variantes;
     var vseg = V ? seg('cmd-vseg', 'Qualité', V.map(function (x) { return [x[0], x[1]]; }), s.v, 'v') : '';
@@ -142,7 +175,7 @@
       ? '<span class="cmd-saisie"><input type="text" inputmode="decimal" autocomplete="off" value="' + (enG(k) ? Math.round(s.q * 1000) : String(+s.q.toFixed(3)).replace('.', ',')) + '" aria-label="Poids pour ' + esc(f.nom) + '"><span>' + (enG(k) ? 'g' : 'kg') + '</span></span>'
       : '<output>' + esc(qte(k)) + '</output>';
     var notes = (m === 'tr' ? '<p class="cmd-note">' + esc(noteTr(k)) + '</p>' : '') +
-      (m === 'ent' && conf.entier ? '<p class="cmd-note">Un entier pèse environ ' + esc(conf.entier) + '</p>' : '') +
+      (m === 'ent' && conf.entier ? '<p class="cmd-poids">⚖ Un entier pèse environ <b>' + esc(conf.entier) + '</b>' + (s.q > 1 ? ' — soit environ <b>' + poidsTotal(k) + '</b> au total' : '') + '</p>' : '') +
       (variante(k) ? '<p class="cmd-note">' + esc(variante(k)[2]) + '</p>' : '');
     c.innerHTML = vseg + mseg + unites +
       '<div class="cmd-pas"><button type="button" aria-label="Moins">−</button>' + milieu + '<button type="button" aria-label="Plus">+</button></div>' + notes +
@@ -285,8 +318,8 @@
   function ouvrir() {
     el.recap.innerHTML = choisis().map(function (k) {
       var f = FICHES[k], s = sel[k], v = variante(k);
-      var sous = s.n ? s.n : mode(k) === 'tr' ? noteTr(k) : v ? v[2] : sousTitre(k);
-      return '<li><img src="' + esc(f.img) + '" alt=""><div><b>' + esc(nomC(k)) + '</b><span>' + esc(sous) + '</span>' + (acompteDu(k) ? '<em>Acompte 50 %</em>' : '') + '</div><span class="cmd-q">' + esc(qte(k)) + '</span></li>';
+      var sous = PRODUITS[k].parfums ? detailParfums(k) + (s.n ? ' · ' + s.n : '') : mode(k) === 'ent' && PRODUITS[k].entier ? 'Entier d’environ ' + PRODUITS[k].entier + ' · ' + f.prix : s.n ? s.n : mode(k) === 'tr' ? noteTr(k) : v ? v[2] : sousTitre(k);
+      return '<li><img src="' + esc(f.img) + '" alt=""><div><b>' + esc(nomC(k)) + '</b><span>' + esc(sous) + '</span>' + (acompteDu(k) ? '<em>Acompte 50 %</em>' : '') + '</div><span class="cmd-q">' + esc(qte(k, true)) + (mode(k) === 'ent' && PRODUITS[k].entier && s.q > 1 ? '<small>≈ ' + esc(poidsTotal(k)) + '</small>' : '') + '</span></li>';
     }).join('');
     if (jourChoisi && !jourOuvert(jourChoisi)) jourChoisi = null;
     dessinerCal(); majAcompte();

@@ -114,3 +114,15 @@ html.cmd-bloque { overflow: hidden; }
 .prod.cmd-px-choisi .prix .cmd-px { font-weight: 600; font-size: 14px; color: var(--ink-soft); opacity: .7; }
 .prod.cmd-px-choisi .prix .cmd-px.cmd-px-on { font-weight: 800; font-size: 18px; color: var(--accent); opacity: 1; background: var(--cmd-accent-soft); border-radius: 6px; padding: 1px 6px; }
 .prod .prix .cmd-px-sep { color: var(--ink-soft); font-weight: 600; }
+
+/* Poids d'un entier (foie gras, saumon) : bien visible */
+.cmd-poids { margin: 0 !important; padding: 10px 12px; border-radius: 10px; background: var(--cmd-accent-soft); border: 1.5px solid var(--accent); color: var(--ink); font-family: var(--display); font-size: 15px !important; line-height: 1.35 !important; text-align: center; }
+.cmd-poids b { color: var(--accent); font-weight: 800; }
+.cmd-q small { display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); text-align: right; }
+
+/* Saucisses cocktail : un compteur par parfum */
+.cmd-parfums { display: grid; gap: 8px; }
+.cmd-parfum { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 10px; padding: 4px 4px 4px 12px; border-radius: 12px; border: 1px solid var(--line); }
+.cmd-parfum > span { font-family: var(--display); font-weight: 700; font-size: 16px; }
+.cmd-parfum-on { border-color: var(--accent); background: var(--cmd-accent-soft); }
+.cmd-parfum-on > span { color: var(--accent); }

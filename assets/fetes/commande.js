@@ -32,9 +32,9 @@
     'filet-boeuf': { u: 'kg', kg: 1 }, 'cote-boeuf': { u: 'kg', kg: 1 },
     'gigot-agneau': { u: 'kg', kg: 2, variantes: [['ps', 'Prés salés', '59,90 €/kg', true], ['std', 'Standard', '42,90 €/kg', false]] },
     'epaule-agneau': { u: 'kg', kg: 1.5, variantes: [['ps', 'Prés salés', '55,90 €/kg', true], ['std', 'Standard', '39,90 €/kg', false]] },
-    'foie-gras-mi-cuit': { u: 'pc', acompte: true }, 'foie-gras-mi-cuit-entier': { u: 'mix' },
+    'foie-gras-mi-cuit': { u: 'pc', acompte: true }, 'foie-gras-mi-cuit-entier': { u: 'mix', entier: '1 kg' },
     'foie-gras-cru': { u: 'pc' }, 'foie-gras-bocal': { u: 'pc' }, 'foie-gras-lingot': { u: 'pc' },
-    'saumon-fume': { u: 'mix', tranche: ['Tranches fines déjà découpées', 'pré-tranché'] },
+    'saumon-fume': { u: 'mix', entier: '1,3 kg', tranche: ['Tranches fines déjà découpées', 'pré-tranché'] },
     'caviar': { u: 'pc', acompte: true },
     'terrine-st-jacques': { u: 'mix' }, 'croustade-st-jacques': { u: 'pc' }, 'st-jacques-normande': { u: 'pc' }, 'mini-st-jacques': { u: 'pc' },
     'pate-croute-oie': { u: 'tr' }, 'pate-croute-bresse': { u: 'tr' }, 'pate-croute-pyramide': { u: 'tr' },
@@ -76,7 +76,7 @@
     var m = mode(k), q = sel[k].q;
     if (m === 'kg') return enG(k) ? Math.round(q * 1000) + ' g' : String(+q.toFixed(3)).replace('.', ',') + ' kg';
     if (m === 'tr') return nombre(q, 'tranche', 'tranches');
-    if (m === 'ent') return nombre(q, 'entier', 'entiers');
+    if (m === 'ent') return nombre(q, 'entier', 'entiers') + (PRODUITS[k].entier ? ' (≈ ' + PRODUITS[k].entier + (q > 1 ? ' chacun' : '') + ')' : '');
     var u = PRODUITS[k].unite || ['pièce', 'pièces'];
     return nombre(q, u[0], u[1]);
   }
@@ -128,7 +128,7 @@
     }
     // 2. tranche / entier / poids
     var ms = modes(k), m = mode(k);
-    var mseg = ms.length > 1 ? seg('cmd-mseg', 'Comment le souhaitez-vous ?', ms.map(function (x) { return [x, LIB_MODE[x]]; }), m, 'm') : '';
+    var mseg = ms.length > 1 ? seg('cmd-mseg', 'Comment le souhaitez-vous ?', ms.map(function (x) { return [x, LIB_MODE[x] + (x === 'ent' && conf.entier ? ' (≈ ' + conf.entier + ')' : '')]; }), m, 'm') : '';
     if (!m) {
       c.innerHTML = '<p class="cmd-question">Comment le souhaitez-vous ?</p>' + mseg + '<button type="button" class="cmd-retirer">Retirer</button>';
       lier(c, '.cmd-mseg button', function (b) { s.m = b.getAttribute('data-m'); s.q = defQ(k, s.m); sauver(); dessiner(k); maj(); focusQte(c); });
@@ -142,6 +142,7 @@
       ? '<span class="cmd-saisie"><input type="text" inputmode="decimal" autocomplete="off" value="' + (enG(k) ? Math.round(s.q * 1000) : String(+s.q.toFixed(3)).replace('.', ',')) + '" aria-label="Poids pour ' + esc(f.nom) + '"><span>' + (enG(k) ? 'g' : 'kg') + '</span></span>'
       : '<output>' + esc(qte(k)) + '</output>';
     var notes = (m === 'tr' ? '<p class="cmd-note">' + esc(noteTr(k)) + '</p>' : '') +
+      (m === 'ent' && conf.entier ? '<p class="cmd-note">Un entier pèse environ ' + esc(conf.entier) + '</p>' : '') +
       (variante(k) ? '<p class="cmd-note">' + esc(variante(k)[2]) + '</p>' : '');
     c.innerHTML = vseg + mseg + unites +
       '<div class="cmd-pas"><button type="button" aria-label="Moins">−</button>' + milieu + '<button type="button" aria-label="Plus">+</button></div>' + notes +

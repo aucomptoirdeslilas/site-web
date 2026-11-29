@@ -98,7 +98,10 @@ html.cmd-bloque { overflow: hidden; }
 .cmd-engage input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
 .cmd-piege { position: absolute; left: -9999px; }
 .cmd-envoyer { font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 16px; }
-.cmd-envoyer:disabled { opacity: .6; cursor: wait; }
+.cmd-envoyer:disabled { opacity: .75; cursor: wait; }
+.cmd-roue { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: cmd-tourne .8s linear infinite; }
+@keyframes cmd-tourne { to { transform: rotate(360deg); } }
+.cmd-attente { text-align: center; }
 .cmd-merci { text-align: center; display: grid; gap: 12px; padding-top: 40px; outline: none; }
 .cmd-merci h2 { color: var(--cmd-ok); }
 .cmd-merci p { margin: 0; }

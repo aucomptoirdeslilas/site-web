@@ -208,6 +208,7 @@
       '<p class="cmd-err" data-err="engage" hidden>Cochez la case pour envoyer votre demande.</p>' +
       '<input type="checkbox" name="botcheck" class="cmd-piege" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button type="submit" class="cmd-envoyer">Envoyer ma demande</button>' +
+      '<p class="cmd-petit cmd-attente" role="status" hidden></p>' +
       '<p class="cmd-err cmd-err-envoi" hidden></p>' +
       '<p class="cmd-petit">Vos coordonnées servent uniquement à traiter cette commande (<a href="/mentions-legales.html">en savoir plus</a>). Les allergènes vous sont indiqués lors de l\'appel de confirmation.</p>' +
       '</form>' +
@@ -337,7 +338,12 @@
     if (!verifier(true)) return;
     if (voile.querySelector('.cmd-piege').checked) return; // robot
     var bouton = voile.querySelector('.cmd-envoyer');
-    bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+    bouton.disabled = true; bouton.innerHTML = '<span class="cmd-roue" aria-hidden="true"></span> Envoi en cours…';
+    var attente = voile.querySelector('.cmd-attente');
+    attente.textContent = 'Merci de patienter quelques secondes, ne fermez pas la page.'; attente.hidden = false;
+    // Au-delà de 25 secondes sans réponse, on arrête et on propose le téléphone
+    var controle = window.AbortController ? new AbortController() : null;
+    var minuteur = setTimeout(function () { if (controle) controle.abort(); }, 25000);
     var d = texteDemande(), nom = document.getElementById('cmd-nom').value.trim(), mail = document.getElementById('cmd-email').value.trim();
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -349,7 +355,8 @@
         replyto: mail || undefined,
         message: d.texte,
         botcheck: false
-      })
+      }),
+      signal: controle ? controle.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (rep) {
       if (!rep || !rep.success) throw new Error('refus');
       var acompte = choisis().some(acompteDu);
@@ -359,10 +366,16 @@
       Object.keys(FICHES).forEach(dessiner); maj();
       el.form.reset(); jourChoisi = null;
       el.form.hidden = true; el.merci.hidden = false; el.merci.focus();
-    }).catch(function () {
-      errEnvoi.innerHTML = 'La demande n\'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou appelez-nous au <a href="' + TEL_LIEN + '">' + TEL_AFFICHE + '</a>.';
+    }).catch(function (erreur) {
+      var tel = '<a href="' + TEL_LIEN + '">' + TEL_AFFICHE + '</a>';
+      errEnvoi.innerHTML = erreur && erreur.name === 'AbortError'
+        // Délai dépassé : la demande est peut-être quand même arrivée, on évite les doublons
+        ? 'L\'envoi prend plus de temps que prévu. Votre demande est peut-être bien arrivée : avant de la renvoyer, appelez-nous au ' + tel + ' pour vérifier.'
+        : 'La demande n\'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou appelez-nous au ' + tel + '.';
       errEnvoi.hidden = false;
     }).then(function () {
+      clearTimeout(minuteur);
+      attente.hidden = true;
       bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';
     });
   }

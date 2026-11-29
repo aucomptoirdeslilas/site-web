@@ -73,6 +73,35 @@ figcaption { font-size: 15px; color: var(--ink-soft); margin-top: 8px; font-styl
 .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 13px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); }
 .btn-plein { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
+/* Catalogue des fêtes (/fetes/) */
+main.large { max-width: 1040px; }
+main.large > p, main.large > .lead { max-width: 760px; }
+.dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 28px 0 0; padding: 22px; border-radius: 18px; background: var(--accent); color: var(--on-accent); }
+.dates div { display: flex; flex-direction: column; }
+.dates span { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.dates strong { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.2; }
+.dates p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 17px; }
+.dates a { color: inherit; font-weight: 700; }
+.signature { font-style: italic; color: var(--ink-soft); }
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
+.sommaire a { font-family: var(--display); font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.sommaire a:hover { border-color: var(--accent); color: var(--accent); }
+main.large h2 { scroll-margin-top: 16px; }
+.rayon { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 28px 0 12px; }
+.cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin: 16px 0 8px; }
+.prod { display: flex; flex-direction: column; background: var(--surface); border-radius: 16px; overflow: hidden; }
+.prod img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+.prod > div { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.prod h4 { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.2; margin: 0 0 8px; }
+.prod p { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
+.prod .info { font-family: var(--display); font-size: 13px; color: var(--ink-soft); }
+.prod .prix { margin: auto 0 0; padding-top: 8px; font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--accent); }
+.prod .prix small { font-weight: 600; font-size: 13px; color: var(--ink-soft); }
+.note-photos { font-size: 14px; font-style: italic; color: var(--ink-soft); }
+.cta h2 { margin-top: 0; }
+.etapes { margin: 0 0 18px; padding-left: 20px; }
+.etapes li { margin: 4px 0; }
+
 /* Liens vers les autres pages */
 .voir-aussi { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
 .voir-aussi ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }

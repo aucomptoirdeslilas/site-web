@@ -76,13 +76,31 @@ figcaption { font-size: 15px; color: var(--ink-soft); margin-top: 8px; font-styl
 /* Catalogue des fêtes (/fetes/) */
 main.large { max-width: 1040px; }
 main.large > p, main.large > .lead { max-width: 760px; }
-.dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 28px 0 0; padding: 22px; border-radius: 18px; background: var(--accent); color: var(--on-accent); }
+.dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; padding: 22px; border-radius: 18px; background: var(--accent); color: var(--on-accent); }
 .dates div { display: flex; flex-direction: column; }
 .dates span { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
 .dates strong { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.2; }
+@media (max-width: 560px) { .dates { grid-template-columns: 1fr; } }
 .dates p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 17px; }
 .dates a { color: inherit; font-weight: 700; }
 .signature { font-style: italic; color: var(--ink-soft); }
+/* Mode d'emploi en 3 étapes (gros caractères, pensé pour tous les publics) */
+.tuto { margin: 28px 0 0; padding: clamp(20px, 3vw, 32px); border-radius: 18px; background: var(--surface); border: 2px solid var(--accent); }
+.tuto h2 { margin: 0 0 18px; font-size: clamp(24px, 3.4vw, 30px); }
+.tuto ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.tuto li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; }
+.tuto-num { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 800; font-size: 26px; }
+.tuto strong { display: block; font-family: var(--display); font-size: clamp(19px, 2.4vw, 22px); line-height: 1.25; margin-top: 10px; }
+.tuto li p { margin: 6px 0 0; font-size: 19px; line-height: 1.55; max-width: 62ch; }
+.tuto-bouton { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.2; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.tuto-go { display: inline-flex; margin-top: 22px; font-family: var(--display); font-weight: 700; font-size: 18px; padding: 15px 26px; border-radius: 999px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.autres { margin: 24px 0 0; }
+.autres h2 { margin: 0 0 14px; font-size: clamp(22px, 3vw, 26px); }
+.autres-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.autres-btns a { display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 20px; }
+.autres-btns a span { font-weight: 600; font-size: 14px; color: var(--ink-soft); }
+.autres-btns a:hover { border-color: var(--accent); }
+.autres > p { font-size: 18px; margin: 12px 0 0; }
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
 .sommaire a { font-family: var(--display); font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .sommaire a:hover { border-color: var(--accent); color: var(--accent); }

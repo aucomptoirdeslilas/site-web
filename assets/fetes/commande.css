@@ -17,7 +17,7 @@ html.cmd-bloque { overflow: hidden; }
 .cmd-tag-option { background: transparent; color: var(--accent); border: 1px solid var(--accent); font-weight: 600; }
 .cmd-choix { padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .cmd-choix button, .cmd-volet button { font-family: var(--display); cursor: pointer; }
-.cmd-ajouter { font-weight: 700; font-size: 14px; letter-spacing: .03em; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px; padding: 10px; }
+.cmd-ajouter { font-weight: 700; font-size: 16px; letter-spacing: .02em; border: 2px solid var(--accent); color: var(--accent); background: transparent; border-radius: 999px; padding: 12px; }
 .cmd-ajouter:hover { background: var(--cmd-accent-soft); }
 .cmd-choix .cmd-question { margin: 0; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--accent); }
 .cmd-retirer { justify-self: center; border: 0; background: transparent; color: var(--ink-soft); font-size: 13px; text-decoration: underline; padding: 2px 6px; }
